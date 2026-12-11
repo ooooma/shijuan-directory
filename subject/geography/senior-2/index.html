@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地理高二试卷 - 试卷资源目录</title>
+<link rel="stylesheet" href="../../..//assets/style.css">
+</head>
+<body>
+<div class="topbar"><div class="wrap"><div class="left">免费试卷资源目录</div><div>试卷名称检索平台</div></div></div>
+<header class="header"><div class="wrap">
+<a class="logo" href="../../../"><span>试卷</span>资源目录</a>
+<form class="search" action="../../../search/" method="get">
+<input name="q" type="search" placeholder="请输入试卷名称关键词">
+<button type="submit">搜索</button>
+</form>
+</div></header>
+<nav class="nav"><div class="wrap">
+<a href="../../../" class="">首页</a><a href="../../../subject/chinese/" class="">语文试卷</a><a href="../../../subject/math/" class="">数学试卷</a><a href="../../../subject/english/" class="">英语试卷</a><a href="../../../subject/physics/" class="">物理试卷</a><a href="../../../subject/chemistry/" class="">化学试卷</a><a href="../../../subject/politics/" class="">政治试卷</a><a href="../../../subject/history/" class="">历史试卷</a><a href="../../../subject/geography/" class="active">地理试卷</a><a href="../../../subject/biology/" class="">生物试卷</a>
+</div></nav>
+<main class="main-wrap">
+<div class="breadcrumb"><a href="../../../">首页</a> &gt; <a href="../">地理试卷</a> &gt; 高二</div>
+<div class="subject-head"><h1>地理 高二试卷</h1></div>
+<table class="paper-table">
+<thead><tr><th class="num">序号</th><th class="subject-col">科目</th><th class="subject-col">年级</th><th>试卷名称</th></tr></thead>
+<tbody id="paperRows"></tbody>
+</table>
+<div id="empty" class="empty" hidden>暂无试卷名称</div>
+<div class="pager" id="pager"></div>
+</main>
+<script id="paper-data" type="application/json">[{"subject": "地理", "grade": "高二", "name": "江苏省江阴一中高二12月月考地理试卷"}, {"subject": "地理", "grade": "高二", "name": "哈三中高二上学期期中地理(文)试题及答案"}, {"subject": "地理", "grade": "高二", "name": "哈三中高二上学期期中地理(理)试题及答案"}, {"subject": "地理", "grade": "高二", "name": "第一学期高二地理期中试题"}, {"subject": "地理", "grade": "高二", "name": "石家庄第二实验中学第一学期高二地理期中试题及答案"}, {"subject": "地理", "grade": "高二", "name": "大庆中学高二上学期地理期中试题及答案"}, {"subject": "地理", "grade": "高二", "name": "长春外国语学校第一学期高二地理期末试卷及答案"}, {"subject": "地理", "grade": "高二", "name": "银川一中高二地理期末试卷及答案"}, {"subject": "地理", "grade": "高二", "name": "襄阳四校联考高二下学期地理期中试题及答案"}, {"subject": "地理", "grade": "高二", "name": "四川省高二学业水平考试地理试卷及答案"}, {"subject": "地理", "grade": "高二", "name": "如皋市第二学期高二地理期末试题及答案"}, {"subject": "地理", "grade": "高二", "name": "钦州港区高二地理11月月考试题及答案"}, {"subject": "地理", "grade": "高二", "name": "淇县一中下学期高二地理普通班第一次月考试卷及答案"}, {"subject": "地理", "grade": "高二", "name": "龙泉驿区一中高二12月月考地理试题及答案"}, {"subject": "地理", "grade": "高二", "name": "九江一中高二地理上学期期末试卷及答案"}, {"subject": "地理", "grade": "高二", "name": "集宁一中高二下学期期中地理试题及答案"}, {"subject": "地理", "grade": "高二", "name": "虎林一中高二地理期末试卷及答案"}, {"subject": "地理", "grade": "高二", "name": "河北巨鹿中学高二下学期第三次月考地理试题及答案"}, {"subject": "地理", "grade": "高二", "name": "哈六中高二上学期地理期末试题及答案"}, {"subject": "地理", "grade": "高二", "name": "东辽一中高二上学期地理期末考试题及答案"}, {"subject": "地理", "grade": "高二", "name": "(百强校)怀仁一中高二地理5月月考试题及答案"}]</script>
+<script>
+const data=JSON.parse(document.getElementById('paper-data').textContent);
+const size=30;
+let page=1;
+function esc(v){return String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+function render(){
+ const count=Math.max(1,Math.ceil(data.length/30));
+ page=Math.min(page,count);
+ const start=(page-1)*30;
+ const rows=data.slice(start,start+30);
+ document.getElementById('paperRows').innerHTML=rows.map((item,i)=>`<tr><td class="num">${start+i+1}</td><td class="subject-col">${esc(item.subject)}</td><td class="subject-col">${esc(item.grade)}</td><td class="paper-name">${esc(item.name)}</td></tr>`).join('');
+ document.getElementById('empty').hidden=data.length>0;
+ const pager=document.getElementById('pager');
+ pager.innerHTML='';
+ if(data.length<=size)return;
+ addPage('上一页',page-1,page===1);
+ for(let i=1;i<=count;i++){if(count<=7||i===1||i===count||Math.abs(i-page)<=1)addPage(String(i),i,false,i===page)}
+ addPage('下一页',page+1,page===count);
+}
+function addPage(label,target,disabled,active=false){
+ const button=document.createElement('button');button.textContent=label;button.disabled=disabled;if(active)button.className='active';
+ button.onclick=()=>{page=target;render();window.scrollTo({top:0,behavior:'smooth'})};
+ document.getElementById('pager').appendChild(button);
+}
+render();
+</script>
+<footer class="footer"><div class="wrap">试卷资源目录</div></footer>
+</body></html>
